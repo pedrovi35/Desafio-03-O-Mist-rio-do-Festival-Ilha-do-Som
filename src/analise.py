@@ -42,6 +42,7 @@ CONFERENCIA = {
     "bar_central_16_18": 5_665.44,
     "linhas_cruzamento": 16,
 }
+CONFERENCIA_RELATOS = {"relatos_total": 49, "relatos_problema": 39}
 
 
 # --------------------------------------------------------------------------- utilidades
@@ -249,7 +250,9 @@ class PontoCritico:
     def variacao_texto(self) -> str:
         if self.variacao is None or pd.isna(self.variacao):
             return "sem faixa anterior"
-        return f"{self.variacao * 100:+.0f}%"
+        pct = round(self.variacao * 100, 1)
+        texto = f"{pct:+.0f}%" if pct == int(pct) else f"{pct:+.1f}%".replace(".", ",")
+        return texto.replace("+", "") if pct < 0 else texto
 
 
 def encontrar_ponto_critico(cruzado: pd.DataFrame, relatos: pd.DataFrame) -> PontoCritico:
@@ -411,7 +414,7 @@ def rascunho_recomendacoes(pc: PontoCritico, cruzado: pd.DataFrame, vendas: pd.D
             recs.append(
                 f"Manter todos os caixas abertos e reforçar a equipe {onde} "
                 f"({int(q.meias_horas_caixa_reduzido)} de {int(q.meias_horas)} meias-horas com caixas abaixo do "
-                f"padrão; {int(q.relatos_fila)} relato(s) de fila)"
+                f"padrão; {int(q.relatos_fila)} {'relato' if q.relatos_fila == 1 else 'relatos'} de fila)"
             )
     return recs
 

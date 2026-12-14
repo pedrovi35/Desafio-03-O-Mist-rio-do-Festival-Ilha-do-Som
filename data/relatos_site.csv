@@ -1,0 +1,50 @@
+id_relato,autor,data_hora,estrelas,local,tag,comentario
+001,Ana Clara M.,14/11/2026 às 19:40,2,Bar Central,Fila,Fiquei mais de 40 minutos na fila do bar central e desisti. Perdi o começo do show principal por causa disso.
+002,Rafael S.,14/11/2026 às 20:15,2,Praça de Alimentação,Estoque,Às 20h já não tinha mais arroz de cuxá nem torta de camarão. Só sobrou batata frita.
+003,Juliana P.,14/11/2026 às 21:05,1,Bar Lagoa,Pagamento,A maquininha não passava cartão de jeito nenhum. Disseram que era o sistema caindo. Fui embora sem comprar.
+004,Marcos V.,14/11/2026 às 18:30,5,Palco Reggae,Elogio,"Som impecável no palco de reggae, a vibe de São Luís estava perfeita!"
+005,Larissa F.,14/11/2026 às 21:30,2,Bar Central,Estoque,"Acabou a Guaraná Jesus no bar central antes das 22h. Em São Luís, isso é inaceitável!"
+006,Pedro H.,14/11/2026 às 20:50,2,Praça de Alimentação,Fila,A fila do caixa da praça de alimentação dava volta. Muita gente saindo da fila sem comprar.
+007,Camila R.,14/11/2026 às 22:10,1,Bar Lagoa,Pagamento,"O Pix não confirmava, tentei três vezes. O atendente pediu dinheiro, mas ninguém anda com dinheiro hoje."
+008,Thiago L.,14/11/2026 às 19:10,3,Bar Central,Fila,Só havia dois caixas abertos para um bar daquele tamanho. A fila andava muito devagar.
+009,Beatriz C.,14/11/2026 às 23:00,2,Praça de Alimentação,Estoque,Depois das 23h quase todas as barracas estavam com o cardápio pela metade. Faltou comida.
+010,Lucas A.,14/11/2026 às 21:45,1,Bar Palco Principal,Pagamento,Paguei e a cobrança veio duplicada no cartão. Ainda não fui reembolsado.
+011,Fernanda O.,14/11/2026 às 17:20,5,Entrada,Elogio,"Entrada rápida e organizada, staff muito educado. Parabéns!"
+012,Gabriel N.,14/11/2026 às 20:30,2,Bar Palco Principal,Fila,Desisti da cerveja porque a fila não andava e o show ia começar. Muita gente fez o mesmo.
+013,Isabela T.,14/11/2026 às 22:40,2,Bar Central,Estoque,"Sem gelo! Bebida quente no calor de São Luís, ninguém merece. Acabou cedo demais."
+014,Diego M.,14/11/2026 às 21:15,1,Praça de Alimentação,Pagamento,Sistema das fichas ficou fora do ar uns 30 minutos no pico. Ninguém conseguia comprar nada.
+015,Patrícia G.,14/11/2026 às 19:55,3,Bar Lagoa,Fila,"Fila grande, mas pelo menos tinha um ventilador. Mesmo assim, demorei 25 minutos."
+016,Bruno K.,14/11/2026 às 18:00,5,Palco Bumba,Elogio,A apresentação de bumba-meu-boi na abertura foi emocionante. Orgulho do Maranhão!
+017,Aline D.,14/11/2026 às 22:20,2,Bar Palco Principal,Estoque,"Pedi caipirinha de cajá, disseram que acabou a fruta. Pedi a de limão, também tinha acabado."
+018,Rodrigo E.,14/11/2026 às 20:05,2,Bar Central,Pagamento,A pulseira cashless não lia direito. Tive que encostar várias vezes e a fila travava atrás de mim.
+019,Mariana B.,14/11/2026 às 21:50,1,Praça de Alimentação,Fila,Uma hora na fila para pegar um sanduíche. Comprei a ficha e depois ainda tinha outra fila para retirar.
+020,Vinícius J.,14/11/2026 às 23:30,3,Bar Lagoa,Outro,Faltou sinalização dos bares. Rodei o festival inteiro procurando um bar com menos fila.
+021,Letícia Q.,15/11/2026 às 19:30,2,Bar Central,Fila,No segundo dia a fila continuou enorme. Esperava que tivessem aberto mais caixas.
+022,Eduardo W.,15/11/2026 às 20:40,1,Bar Palco Principal,Pagamento,A internet das maquininhas caiu na hora do headliner. Ficamos todos parados esperando voltar.
+023,Sabrina Y.,15/11/2026 às 21:10,2,Praça de Alimentação,Estoque,Acabou o peixe frito e o caranguejo antes das 21h. As barracas mais procuradas ficaram vazias.
+024,Felipe Z.,15/11/2026 às 18:45,5,Palco Reggae,Elogio,"Melhor festival que já teve na ilha. Line-up incrível, voltaria todos os anos."
+025,Natália U.,15/11/2026 às 22:00,2,Bar Central,Estoque,"Bar com cerveja, mas sem copos! Tiveram que esperar chegar reposição. Que desorganização."
+026,Henrique I.,15/11/2026 às 20:20,2,Bar Lagoa,Fila,Vi pelo menos umas 15 pessoas saindo da fila na minha frente. Muita venda perdida ali.
+027,Carolina X.,15/11/2026 às 21:35,1,Praça de Alimentação,Pagamento,Recarguei a pulseira e o saldo não apareceu. No caixa disseram que o sistema estava com atraso.
+028,Gustavo R.,15/11/2026 às 19:00,3,Bar Palco Principal,Fila,"Às 19h estava tranquilo, mas meia hora depois virou caos. Faltou planejamento para o pico."
+029,Priscila S.,15/11/2026 às 22:50,2,Bar Central,Pagamento,Só aceitavam crédito em um caixa. Débito e Pix não funcionavam nos outros.
+030,André F.,15/11/2026 às 17:40,4,Área Kids,Elogio,Gostei muito da área de descanso com redes e sombra. Ótima ideia para o clima daqui.
+031,Renata L.,15/11/2026 às 21:20,1,Bar Lagoa,Estoque,Água mineral esgotada no bar da lagoa! Tive que atravessar o festival para achar água.
+032,Matheus P.,15/11/2026 às 20:00,2,Praça de Alimentação,Fila,"Queria provar a culinária maranhense, mas a fila de 50 minutos me fez desistir. Uma pena."
+033,Daniela H.,15/11/2026 às 22:30,1,Bar Palco Principal,Pagamento,Tentei pagar por aproximação e deu erro em todas as tentativas. O atendente disse que a máquina estava sem sinal.
+034,Igor C.,15/11/2026 às 23:15,2,Bar Central,Estoque,Perto do final só tinha refrigerante. Cerveja e drinks esgotados.
+035,Vanessa M.,15/11/2026 às 19:45,2,Bar Lagoa,Fila,Fila única para comprar e retirar a bebida. Isso dobrou o tempo de espera.
+036,Leonardo B.,15/11/2026 às 18:20,5,Palco Principal,Elogio,O pôr do sol com o show de abertura foi a coisa mais linda. Estrutura dos palcos nota 10.
+037,Tatiane A.,15/11/2026 às 21:00,1,Praça de Alimentação,Pagamento,Fiquei 20 minutos na fila e quando cheguei no caixa o sistema caiu. Desisti e fui embora com fome.
+038,Caio G.,15/11/2026 às 20:35,2,Bar Palco Principal,Estoque,Os drinks com tiquira que estavam no cardápio nunca estiveram disponíveis. Propaganda enganosa.
+039,Elaine V.,15/11/2026 às 22:15,2,Bar Central,Fila,"Os atendentes pareciam perdidos, sem treinamento. A fila não andava por causa disso."
+040,Otávio N.,15/11/2026 às 23:40,3,Saída,Outro,"A saída foi tranquila, mas faltou transporte por aplicativo organizado na área externa."
+041,Bianca E.,15/11/2026 às 21:40,2,Bar Lagoa,Pagamento,"Paguei via Pix, o dinheiro saiu da minha conta, mas o caixa não confirmou e não me entregaram a bebida."
+042,Samuel O.,15/11/2026 às 20:10,2,Praça de Alimentação,Estoque,Várias barracas fecharam mais cedo por falta de produto. A praça ficou com poucas opções no pico.
+043,Jéssica T.,15/11/2026 às 19:20,3,Bar Central,Fila,Comprei logo quando cheguei para evitar fila. Quem deixou para depois sofreu muito.
+044,Wesley D.,15/11/2026 às 22:05,1,Bar Palco Principal,Pagamento,"O terminal de recarga da pulseira estava desligado. Sem saldo, não consegui comprar nada no resto da noite."
+045,Raquel I.,15/11/2026 às 18:10,4,Palco Bumba,Elogio,Música excelente e muita cultura local. Só melhorem os bares para o ano que vem!
+046,Luana C.,14/11/2026 às 20:25,2,Bar Palco Principal,Fila,"Esperei 35 minutos para comprar água. Quando o show começou, saí da fila sem comprar, assim como outras pessoas perto de mim."
+047,Davi S.,14/11/2026 às 21:10,2,Praça de Alimentação,Estoque,Cheguei no horário do jantar e duas barracas já estavam sem camarão e sem arroz de cuxá. Acabei não comprando comida porque as opções que queria tinham acabado.
+048,Cecília A.,15/11/2026 às 20:55,1,Bar Central,Pagamento,"O cartão e o Pix não funcionavam no caixa durante o show principal. Depois de várias tentativas, deixei as bebidas no balcão e voltei para o palco."
+049,Murilo F.,15/11/2026 às 17:50,5,Praça de Alimentação,Elogio,"Comprei torta de camarão logo na abertura, sem fila e pagando por Pix. Estava deliciosa e fui atendido muito bem!"

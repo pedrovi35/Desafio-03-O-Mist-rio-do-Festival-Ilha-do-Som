@@ -2,8 +2,42 @@
 
 Pipeline em Python (pandas) que trata as vendas da produtora, cruza com os relatos do público e preenche a aba **Resumo** no formato que a Automação lê para montar o e-mail ao Diretor do Festival.
 
-> **Status:** pipeline pronto e conferido. Os 8 números de conferência da aba LEIA-ME batem.
-> O **resultado oficial ainda depende dos 49 relatos reais**: até agora rodamos com relatos de teste (passo 3.3 do desafio) e com 11 relatos reais lidos de um PDF que chegou cortado.
+> **Status:** análise concluída com os 49 relatos reais. Todos os 10 números de conferência da aba LEIA-ME batem (8 de vendas e cruzamento + 49 relatos e 39 de problema).
+
+## Resultado: aba Resumo (linha 2)
+
+| Campo | Valor |
+|---|---|
+| ponto_critico | Praça de Alimentação, 20h - 22h |
+| principal_motivo | Estoque |
+| qtd_relatos_ponto_critico | 10 |
+| variacao_vendas | -18,5% |
+| recomendacoes | ver abaixo |
+
+**Recomendações (rascunho para o squad revisar):**
+
+1) Dimensionar o estoque pela curva de vendas e repor antes do pico na Praça de Alimentação entre 20h e 22h (8 de 8 meias-horas com estoque zerado nos 2 dias).
+2) Manter todos os caixas abertos e reforçar a equipe no Bar Central entre 18h e 20h (7 de 8 meias-horas com caixas abaixo do padrão; 4 relatos de fila).
+3) Garantir maquininhas reserva, internet redundante e um responsável por contingência de pagamento na Praça de Alimentação entre 20h e 22h (58 transações recusadas nos 2 dias, perda estimada de R$ 6.747,22).
+
+Arquivos finais em `outputs/final/` (`resumo.csv`, `cruzamento.csv`, `planilha_squad_preenchida.xlsx`, mapas e bônus).
+
+### As 3 perguntas
+
+1. **Em qual horário e setor houve mais reclamação?** Na Praça de Alimentação, entre 20h e 22h: 10 dos 39 relatos de problema (26%). No festival inteiro, a faixa 20h - 22h concentra 22 dos 39 relatos.
+2. **Principal motivo em cada local:**
+
+   | Local | Fila | Estoque | Pagamento | Principal |
+   |---|---|---|---|---|
+   | Bar Central | 5 | 4 | 3 | Fila |
+   | Bar Lagoa | 3 | 1 | 3 | Fila e Pagamento (empate) |
+   | Bar Palco Principal | 3 | 2 | 4 | Pagamento |
+   | Praça de Alimentação | 3 | 5 | 3 | Estoque |
+
+3. **Que problema mais fez o festival perder dinheiro?** A falta de estoque na Praça de Alimentação entre 20h e 22h, agravada por falhas de pagamento às 21h. É o quadro com mais reclamações e o único em que as vendas caíram na faixa em que os bares mais cresceram (+67% a +92%). A Praça representa 43% do faturamento do festival.
+   - A tag que mais aparece no festival é **Fila** (14 relatos). Mas onde ela se concentra, no Bar Central entre 18h e 20h, as vendas ainda subiram 65%: a fila incomoda, mas custou pouco.
+   - No ponto crítico, os motivos ficaram próximos: Estoque 4, Fila 3, Pagamento 3. As vendas confirmam os três: estoque zerado em todas as meias-horas a partir das 20h nos dois dias, 25 e 26 transações recusadas às 21h e, no dia 14, 4 caixas abertos em vez de 6.
+   - Correlação entre relatos de problema e variação das vendas nos 12 quadros com faixa anterior: r = -0,35. É fraca e são poucos pontos; serve de indício, não de prova.
 
 ## Como rodar
 
@@ -15,10 +49,10 @@ pip install -r requirements.txt
 python src/analise.py --relatos data/relatos_teste.csv --saida outputs/teste
 ```
 
-Com os relatos reais (CSV ou XLSX baixado da aba **Relatos** da planilha do squad, no contrato de entrada):
+Com os relatos reais (também aceita o CSV ou XLSX baixado da aba **Relatos** da planilha do squad):
 
 ```bash
-python src/analise.py --relatos caminho/relatos.csv --saida outputs/final
+python src/analise.py --relatos data/relatos_site.csv --saida outputs/final
 ```
 
 ```bash
@@ -60,6 +94,8 @@ O terminal mostra a conferência, a tabela do Cruzamento, a trilha do roteiro do
 | Soma de transações recusadas | 339 | 339 |
 | Bar Central, 16h - 18h | R$ 5.665,44 | R$ 5.665,44 |
 | Linhas do Cruzamento | 16 | 16 |
+| Relatos no site | 49 | 49 |
+| Relatos de problema (Fila, Estoque ou Pagamento) | 39 | 39 |
 
 ## Premissas que o squad precisa validar
 
@@ -72,7 +108,7 @@ Estas são decisões de regra de negócio que o enunciado não fecha. Estão no 
 5. **Perda estimada nos picos de recusa** (≥ 9 transações recusadas na meia-hora) = média das meias-horas vizinhas menos o que foi vendido. Serve para dimensionar o problema, não é um número contábil.
 6. **Recomendações** saem como rascunho: uma por motivo (Fila, Estoque, Pagamento), cada uma com ação, local, horário e número. O texto final é do squad.
 
-## O que a base de vendas já mostra (antes dos relatos)
+## O que a base de vendas mostra sozinha
 
 - A **Praça de Alimentação** fatura 43% do festival e é o **único setor cujas vendas caem na faixa 20h - 22h** (-18,5% sobre 18h - 20h). No mesmo horário, os três bares crescem de 67% a 92%.
 - Nos dois dias, a Praça registra **estoque zerado a partir das 20h** (8 de 8 meias-horas entre 20h e 22h) e um **pico de recusas às 21h** (26 e 25 transações recusadas). No dia 14 ela funcionou com 4 caixas em vez de 6 entre 20h30 e 21h30.
@@ -83,4 +119,4 @@ Estas são decisões de regra de negócio que o enunciado não fecha. Estão no 
 
 - `data/raw/vendas_festival_ilha_do_som.xlsx`: base original da produtora (sem alterações).
 - `data/relatos_teste.csv`: 18 relatos **inventados** (marcados com `[TESTE]`) para validar o pipeline, como pede o passo 3.3.
-- `data/relatos_site_parcial.csv`: 11 dos 49 relatos reais, transcritos de um PDF da página de relatos que chegou cortado. Não deve ser usado como resultado final.
+- `data/relatos_site.csv`: os 49 relatos reais da página de relatos do festival, no formato do contrato de entrada.

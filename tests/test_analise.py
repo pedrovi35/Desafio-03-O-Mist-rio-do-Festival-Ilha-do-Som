@@ -115,3 +115,19 @@ def test_pipeline_completo_gera_resumo_no_contrato(tmp_path):
     assert res.loc[0, "principal_motivo"] in a.TAGS_PROBLEMA
     assert res.loc[0, "recomendacoes"].count(")") >= 3
     assert len(out["cruzado"]) == 16
+
+
+def test_relatos_reais_batem_com_a_conferencia():
+    r = a.preparar_relatos(RAIZ / "data" / "relatos_site.csv")
+    assert len(r) == a.CONFERENCIA_RELATOS["relatos_total"]
+    assert r["tag"].isin(a.TAGS_PROBLEMA).sum() == a.CONFERENCIA_RELATOS["relatos_problema"]
+    assert r["faixa_horaria"].notna().all()
+
+
+def test_formato_da_variacao():
+    base = dict(setor="X", faixa="Y", principal_motivo="Fila", qtd_relatos=1, motivos={}, empate_motivo=False,
+                houve_queda=True)
+    assert a.PontoCritico(variacao=-0.18532, **base).variacao_texto == "-18,5%"
+    assert a.PontoCritico(variacao=-0.12, **base).variacao_texto == "-12%"
+    assert a.PontoCritico(variacao=0.3, **base).variacao_texto == "+30%"
+    assert a.PontoCritico(variacao=None, **base).variacao_texto == "sem faixa anterior"
