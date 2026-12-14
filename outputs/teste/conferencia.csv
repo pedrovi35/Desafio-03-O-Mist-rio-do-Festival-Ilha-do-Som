@@ -1,0 +1,9 @@
+,esperado,obtido,ok
+linhas_antes,134.0,134.0,True
+linhas_depois,128.0,128.0,True
+setores,4.0,4.0,True
+faixas,4.0,4.0,True
+soma_valor,225993.47,225993.47,True
+soma_recusadas,339.0,339.0,True
+bar_central_16_18,5665.44,5665.44,True
+linhas_cruzamento,16.0,16.0,True

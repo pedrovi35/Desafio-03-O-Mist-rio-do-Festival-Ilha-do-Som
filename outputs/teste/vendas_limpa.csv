@@ -1,0 +1,129 @@
+data,setor,horario,faixa_horaria,caixas_abertos,qtd_vendas,valor_vendido,transacoes_recusadas,estoque_zerado
+2026-11-14,Bar Central,16:00,16h - 18h,4,38.0,710.78,3,False
+2026-11-14,Bar Central,16:30,16h - 18h,4,40.0,753.31,0,False
+2026-11-14,Bar Central,17:00,16h - 18h,4,34.0,597.87,1,False
+2026-11-14,Bar Central,17:30,16h - 18h,4,43.0,791.45,1,False
+2026-11-14,Bar Central,18:00,18h - 20h,2,52.0,959.01,1,False
+2026-11-14,Bar Central,18:30,18h - 20h,2,,1239.64,1,False
+2026-11-14,Bar Central,19:00,18h - 20h,2,73.0,1311.94,2,False
+2026-11-14,Bar Central,19:30,18h - 20h,2,66.0,1219.85,1,False
+2026-11-14,Bar Central,20:00,20h - 22h,2,47.0,890.55,17,False
+2026-11-14,Bar Central,20:30,20h - 22h,4,141.0,2745.06,1,False
+2026-11-14,Bar Central,21:00,20h - 22h,4,133.0,2452.17,3,False
+2026-11-14,Bar Central,21:30,20h - 22h,4,114.0,2106.26,3,True
+2026-11-14,Bar Central,22:00,22h - 00h,4,139.0,2545.66,0,False
+2026-11-14,Bar Central,22:30,22h - 00h,4,,1644.9,1,True
+2026-11-14,Bar Central,23:00,22h - 00h,4,84.0,1479.69,0,True
+2026-11-14,Bar Central,23:30,22h - 00h,4,61.0,1055.68,0,True
+2026-11-14,Bar Lagoa,16:00,16h - 18h,4,28.0,484.2,1,False
+2026-11-14,Bar Lagoa,16:30,16h - 18h,4,28.0,477.99,4,False
+2026-11-14,Bar Lagoa,17:00,16h - 18h,4,25.0,456.69,1,False
+2026-11-14,Bar Lagoa,17:30,16h - 18h,4,31.0,578.66,2,False
+2026-11-14,Bar Lagoa,18:00,18h - 20h,4,37.0,648.0,1,False
+2026-11-14,Bar Lagoa,18:30,18h - 20h,4,48.0,813.76,0,False
+2026-11-14,Bar Lagoa,19:00,18h - 20h,4,47.0,887.4,0,False
+2026-11-14,Bar Lagoa,19:30,18h - 20h,3,81.0,1454.79,0,False
+2026-11-14,Bar Lagoa,20:00,20h - 22h,4,102.0,1900.7,4,False
+2026-11-14,Bar Lagoa,20:30,20h - 22h,4,110.0,1838.21,0,False
+2026-11-14,Bar Lagoa,21:00,20h - 22h,4,80.0,1562.82,13,False
+2026-11-14,Bar Lagoa,21:30,20h - 22h,4,142.0,2384.34,0,False
+2026-11-14,Bar Lagoa,22:00,22h - 00h,4,77.0,1351.58,14,False
+2026-11-14,Bar Lagoa,22:30,22h - 00h,4,125.0,2277.3,0,False
+2026-11-14,Bar Lagoa,23:00,22h - 00h,4,84.0,1548.73,0,False
+2026-11-14,Bar Lagoa,23:30,22h - 00h,4,51.0,918.69,1,False
+2026-11-14,Bar Palco Principal,16:00,16h - 18h,4,34.0,713.87,3,False
+2026-11-14,Bar Palco Principal,16:30,16h - 18h,4,37.0,683.88,0,False
+2026-11-14,Bar Palco Principal,17:00,16h - 18h,4,36.0,738.72,0,False
+2026-11-14,Bar Palco Principal,17:30,16h - 18h,4,39.0,771.43,0,False
+2026-11-14,Bar Palco Principal,18:00,18h - 20h,4,45.0,845.23,1,False
+2026-11-14,Bar Palco Principal,18:30,18h - 20h,4,50.0,952.05,2,False
+2026-11-14,Bar Palco Principal,19:00,18h - 20h,4,76.0,1476.47,0,False
+2026-11-14,Bar Palco Principal,19:30,18h - 20h,4,96.0,1874.31,0,False
+2026-11-14,Bar Palco Principal,20:00,20h - 22h,2,72.0,1497.78,2,False
+2026-11-14,Bar Palco Principal,20:30,20h - 22h,2,69.0,1436.65,0,False
+2026-11-14,Bar Palco Principal,21:00,20h - 22h,4,141.0,2909.88,1,False
+2026-11-14,Bar Palco Principal,21:30,20h - 22h,4,130.0,2562.18,10,False
+2026-11-14,Bar Palco Principal,22:00,22h - 00h,4,107.0,2162.34,1,True
+2026-11-14,Bar Palco Principal,22:30,22h - 00h,4,113.0,2204.72,1,True
+2026-11-14,Bar Palco Principal,23:00,22h - 00h,4,,1697.19,0,True
+2026-11-14,Bar Palco Principal,23:30,22h - 00h,4,56.0,1138.12,0,True
+2026-11-14,Praça de Alimentação,16:00,16h - 18h,6,41.0,1771.42,4,False
+2026-11-14,Praça de Alimentação,16:30,16h - 18h,6,39.0,1660.09,2,False
+2026-11-14,Praça de Alimentação,17:00,16h - 18h,6,43.0,1823.79,4,False
+2026-11-14,Praça de Alimentação,17:30,16h - 18h,6,43.0,1778.16,1,False
+2026-11-14,Praça de Alimentação,18:00,18h - 20h,6,66.0,2687.83,0,False
+2026-11-14,Praça de Alimentação,18:30,18h - 20h,6,83.0,3444.04,1,False
+2026-11-14,Praça de Alimentação,19:00,18h - 20h,6,110.0,4465.95,2,False
+2026-11-14,Praça de Alimentação,19:30,18h - 20h,6,154.0,6164.03,1,False
+2026-11-14,Praça de Alimentação,20:00,20h - 22h,6,106.0,4413.97,3,True
+2026-11-14,Praça de Alimentação,20:30,20h - 22h,4,88.0,3402.8,1,True
+2026-11-14,Praça de Alimentação,21:00,20h - 22h,4,19.0,788.56,26,True
+2026-11-14,Praça de Alimentação,21:30,20h - 22h,4,95.0,4105.9,1,True
+2026-11-14,Praça de Alimentação,22:00,22h - 00h,6,96.0,4201.99,1,True
+2026-11-14,Praça de Alimentação,22:30,22h - 00h,6,78.0,3316.32,1,True
+2026-11-14,Praça de Alimentação,23:00,22h - 00h,6,49.0,2076.19,1,True
+2026-11-14,Praça de Alimentação,23:30,22h - 00h,6,41.0,1851.57,5,True
+2026-11-15,Bar Central,16:00,16h - 18h,4,39.0,717.22,2,False
+2026-11-15,Bar Central,16:30,16h - 18h,4,,590.01,0,False
+2026-11-15,Bar Central,17:00,16h - 18h,4,40.0,744.93,0,False
+2026-11-15,Bar Central,17:30,16h - 18h,4,42.0,759.87,3,False
+2026-11-15,Bar Central,18:00,18h - 20h,4,48.0,913.16,1,False
+2026-11-15,Bar Central,18:30,18h - 20h,2,58.0,995.78,2,False
+2026-11-15,Bar Central,19:00,18h - 20h,2,73.0,1393.21,1,False
+2026-11-15,Bar Central,19:30,18h - 20h,2,77.0,1322.17,0,False
+2026-11-15,Bar Central,20:00,20h - 22h,4,130.0,2446.86,1,False
+2026-11-15,Bar Central,20:30,20h - 22h,4,87.0,1618.98,12,False
+2026-11-15,Bar Central,21:00,20h - 22h,4,144.0,2652.5,0,False
+2026-11-15,Bar Central,21:30,20h - 22h,4,140.0,2369.66,0,False
+2026-11-15,Bar Central,22:00,22h - 00h,2,55.0,957.68,0,True
+2026-11-15,Bar Central,22:30,22h - 00h,4,81.0,1564.45,12,False
+2026-11-15,Bar Central,23:00,22h - 00h,4,73.0,1280.24,0,True
+2026-11-15,Bar Central,23:30,22h - 00h,4,50.0,895.82,2,True
+2026-11-15,Bar Lagoa,16:00,16h - 18h,4,25.0,446.7,0,False
+2026-11-15,Bar Lagoa,16:30,16h - 18h,4,25.0,447.47,2,False
+2026-11-15,Bar Lagoa,17:00,16h - 18h,4,24.0,404.75,4,False
+2026-11-15,Bar Lagoa,17:30,16h - 18h,4,31.0,527.44,1,False
+2026-11-15,Bar Lagoa,18:00,18h - 20h,4,35.0,593.28,0,False
+2026-11-15,Bar Lagoa,18:30,18h - 20h,4,46.0,889.76,0,False
+2026-11-15,Bar Lagoa,19:00,18h - 20h,4,55.0,1049.54,0,False
+2026-11-15,Bar Lagoa,19:30,18h - 20h,2,71.0,1365.96,1,False
+2026-11-15,Bar Lagoa,20:00,20h - 22h,2,67.0,1226.21,2,False
+2026-11-15,Bar Lagoa,20:30,20h - 22h,4,109.0,2085.61,1,False
+2026-11-15,Bar Lagoa,21:00,20h - 22h,4,110.0,2064.43,1,True
+2026-11-15,Bar Lagoa,21:30,20h - 22h,4,92.0,1713.53,9,True
+2026-11-15,Bar Lagoa,22:00,22h - 00h,4,118.0,2170.66,0,False
+2026-11-15,Bar Lagoa,22:30,22h - 00h,4,102.0,1905.22,1,False
+2026-11-15,Bar Lagoa,23:00,22h - 00h,4,83.0,1532.59,1,False
+2026-11-15,Bar Lagoa,23:30,22h - 00h,4,57.0,1041.39,1,False
+2026-11-15,Bar Palco Principal,16:00,16h - 18h,4,,637.14,1,False
+2026-11-15,Bar Palco Principal,16:30,16h - 18h,4,34.0,629.38,1,False
+2026-11-15,Bar Palco Principal,17:00,16h - 18h,4,33.0,675.0,1,False
+2026-11-15,Bar Palco Principal,17:30,16h - 18h,4,37.0,779.98,0,False
+2026-11-15,Bar Palco Principal,18:00,18h - 20h,4,44.0,833.7,2,False
+2026-11-15,Bar Palco Principal,18:30,18h - 20h,4,53.0,1083.38,1,False
+2026-11-15,Bar Palco Principal,19:00,18h - 20h,4,77.0,1575.43,0,False
+2026-11-15,Bar Palco Principal,19:30,18h - 20h,2,,1386.14,3,False
+2026-11-15,Bar Palco Principal,20:00,20h - 22h,4,109.0,2149.33,2,False
+2026-11-15,Bar Palco Principal,20:30,20h - 22h,4,44.0,895.01,32,True
+2026-11-15,Bar Palco Principal,21:00,20h - 22h,4,138.0,2764.32,2,False
+2026-11-15,Bar Palco Principal,21:30,20h - 22h,4,123.0,2512.41,2,False
+2026-11-15,Bar Palco Principal,22:00,22h - 00h,4,69.0,1407.0,20,False
+2026-11-15,Bar Palco Principal,22:30,22h - 00h,4,59.0,1120.05,18,False
+2026-11-15,Bar Palco Principal,23:00,22h - 00h,4,112.0,2298.65,2,False
+2026-11-15,Bar Palco Principal,23:30,22h - 00h,4,66.0,1351.32,1,False
+2026-11-15,Praça de Alimentação,16:00,16h - 18h,6,40.0,1839.93,1,False
+2026-11-15,Praça de Alimentação,16:30,16h - 18h,6,42.0,1647.82,1,False
+2026-11-15,Praça de Alimentação,17:00,16h - 18h,6,43.0,1821.7,1,False
+2026-11-15,Praça de Alimentação,17:30,16h - 18h,6,45.0,2006.13,1,False
+2026-11-15,Praça de Alimentação,18:00,18h - 20h,6,62.0,2502.49,0,False
+2026-11-15,Praça de Alimentação,18:30,18h - 20h,6,89.0,3776.92,2,False
+2026-11-15,Praça de Alimentação,19:00,18h - 20h,6,109.0,4638.53,3,False
+2026-11-15,Praça de Alimentação,19:30,18h - 20h,6,152.0,6123.47,0,False
+2026-11-15,Praça de Alimentação,20:00,20h - 22h,4,83.0,3436.99,0,True
+2026-11-15,Praça de Alimentação,20:30,20h - 22h,6,115.0,4781.96,1,True
+2026-11-15,Praça de Alimentação,21:00,20h - 22h,6,31.0,1275.86,25,True
+2026-11-15,Praça de Alimentação,21:30,20h - 22h,6,121.0,5332.62,1,True
+2026-11-15,Praça de Alimentação,22:00,22h - 00h,6,79.0,3587.05,1,True
+2026-11-15,Praça de Alimentação,22:30,22h - 00h,6,66.0,2803.47,0,True
+2026-11-15,Praça de Alimentação,23:00,22h - 00h,6,61.0,2556.74,0,True
+2026-11-15,Praça de Alimentação,23:30,22h - 00h,6,36.0,1371.36,3,True
