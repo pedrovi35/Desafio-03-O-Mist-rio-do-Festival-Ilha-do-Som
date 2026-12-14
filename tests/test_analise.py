@@ -131,3 +131,12 @@ def test_formato_da_variacao():
     assert a.PontoCritico(variacao=-0.12, **base).variacao_texto == "-12%"
     assert a.PontoCritico(variacao=0.3, **base).variacao_texto == "+30%"
     assert a.PontoCritico(variacao=None, **base).variacao_texto == "sem faixa anterior"
+
+
+def test_recomendacoes_focam_no_ponto_critico(tmp_path):
+    out = a.rodar(RAIZ / "data" / "relatos_site.csv", tmp_path, graficos=False)
+    pc = out["ponto_critico"]
+    texto = out["resumo"].loc[0, "recomendacoes"]
+    linhas = texto.split("\n")
+    assert len(linhas) == 3
+    assert all(pc.setor in l and l[:2] in {"1)", "2)", "3)"} for l in linhas)

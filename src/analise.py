@@ -241,6 +241,7 @@ class PontoCritico:
     empate_motivo: bool
     houve_queda: bool
     trilha: list[str] = field(default_factory=list)
+    estrelas_por_tag: dict[str, float] = field(default_factory=dict)
 
     @property
     def rotulo(self) -> str:
@@ -310,6 +311,7 @@ def encontrar_ponto_critico(cruzado: pd.DataFrame, relatos: pd.DataFrame) -> Pon
         empate_motivo=len(empatadas) > 1,
         houve_queda=houve_queda,
         trilha=trilha,
+        estrelas_por_tag=sel.groupby("tag")["estrelas"].mean().to_dict(),
     )
 
 
@@ -364,59 +366,48 @@ def _entre(faixa: str) -> str:
     return "entre " + faixa.replace(" - ", " e ")
 
 
-def _quadro_alvo(tema: str, pc: PontoCritico, cruzado: pd.DataFrame, vendas: pd.DataFrame) -> pd.Series:
-    """Quadro (setor + faixa) onde cada tema tem a evidência mais forte."""
-    if tema == pc.principal_motivo:
-        return cruzado[(cruzado.setor == pc.setor) & (cruzado.faixa_horaria == pc.faixa)].iloc[0]
-    if tema == "Pagamento":
-        ordem = ["perda_pagamento", "transacoes_recusadas"]
-    elif tema == "Estoque":
-        ordem = ["meias_horas_estoque_zerado", "relatos_estoque", "valor_vendido"]
-    else:  # Fila
-        ordem = ["relatos_fila", "meias_horas_caixa_reduzido", "valor_vendido"]
-    return cruzado.sort_values(ordem, ascending=False).iloc[0]
+def _plural(n: int, singular: str, plural: str) -> str:
+    return f"{n} {singular if n == 1 else plural}"
 
 
 def rascunho_recomendacoes(pc: PontoCritico, cruzado: pd.DataFrame, vendas: pd.DataFrame) -> list[str]:
-    """Três recomendações (uma por motivo), cada uma com ação + local + horário + número.
+    """Três recomendações curtas, todas no ponto crítico (uma por motivo: Estoque, Pagamento, Fila).
 
-    1) ataca o principal motivo no ponto crítico;
-    2) e 3) atacam os outros dois motivos onde a base de vendas mostra a evidência mais forte.
-    É um rascunho: o squad revisa e ajusta o texto antes de enviar.
+    Ordem: o principal motivo primeiro; os outros dois pela quantidade de relatos no ponto crítico
+    e, no empate, pela pior média de estrelas (mesma regra do desempate do principal motivo).
+    Cada recomendação traz ação + local + horário + o número da base de vendas que a justifica.
     """
-    c = cruzado.copy()
-    perdas = eventos_de_venda(vendas).groupby(CHAVES)["perda_estimada"].sum().rename("perda_pagamento")
-    reduz = caixas_reduzidos(vendas).groupby(CHAVES).size().rename("meias_horas_caixa_reduzido")
-    c = c.join(perdas, on=CHAVES).join(reduz, on=CHAVES)
-    c[["perda_pagamento", "meias_horas_caixa_reduzido"]] = c[["perda_pagamento", "meias_horas_caixa_reduzido"]].fillna(0)
+    q = cruzado[(cruzado.setor == pc.setor) & (cruzado.faixa_horaria == pc.faixa)].iloc[0]
+    ev = eventos_de_venda(vendas)
+    perda = ev[(ev.setor == pc.setor) & (ev.faixa_horaria == pc.faixa)]["perda_estimada"].sum()
+    reduz = caixas_reduzidos(vendas)
+    reduz = reduz[(reduz.setor == pc.setor) & (reduz.faixa_horaria == pc.faixa)]
+    caixas_padrao = int(vendas[vendas.setor == pc.setor]["caixas_abertos"].mode().iloc[0])
+    estrelas = pc.estrelas_por_tag
 
     outros = [t for t in TAGS_PROBLEMA if t != pc.principal_motivo]
-    total_por_tag = c[[f"relatos_{t.lower()}" for t in outros]].sum()
-    outros.sort(key=lambda t: -total_por_tag[f"relatos_{t.lower()}"])  # o mais reclamado primeiro
+    outros.sort(key=lambda t: (-pc.motivos.get(t, 0), estrelas.get(t, 5)))
 
-    recs = []
-    for tema in [pc.principal_motivo, *outros]:
-        q = _quadro_alvo(tema, pc, c, vendas)
-        onde = f"{_no(q.setor)} {_entre(q.faixa_horaria)}"
-        if tema == "Pagamento":
-            perda = f", perda estimada de {_brl(q.perda_pagamento)}" if q.perda_pagamento > 0 else ""
-            recs.append(
-                f"Garantir maquininhas reserva, internet redundante e um responsável por contingência de pagamento "
-                f"{onde} ({int(q.transacoes_recusadas)} transações recusadas nos 2 dias{perda})"
-            )
-        elif tema == "Estoque":
-            recs.append(
-                f"Dimensionar o estoque pela curva de vendas e repor antes do pico {onde} "
-                f"({int(q.meias_horas_estoque_zerado)} de {int(q.meias_horas)} meias-horas com estoque zerado "
-                f"nos 2 dias)"
-            )
-        else:
-            recs.append(
-                f"Manter todos os caixas abertos e reforçar a equipe {onde} "
-                f"({int(q.meias_horas_caixa_reduzido)} de {int(q.meias_horas)} meias-horas com caixas abaixo do "
-                f"padrão; {int(q.relatos_fila)} {'relato' if q.relatos_fila == 1 else 'relatos'} de fila)"
-            )
-    return recs
+    onde = f"{_no(pc.setor)} {_entre(pc.faixa)}"
+    texto = {
+        "Estoque": (
+            f"Repor o estoque antes das {pc.faixa[:3]} {_no(pc.setor)}, reforçando os itens mais vendidos "
+            f"(estoque zerado em {int(q.meias_horas_estoque_zerado)} de {int(q.meias_horas)} meias-horas "
+            f"{_entre(pc.faixa)}; {_plural(pc.motivos.get('Estoque', 0), 'relato', 'relatos')} de estoque)"
+        ),
+        "Pagamento": (
+            f"Ter maquininhas reserva e internet redundante {onde} "
+            f"({int(q.transacoes_recusadas)} transações recusadas nos 2 dias"
+            + (f"; perda estimada de {_brl(perda)}" if perda > 0 else "")
+            + ")"
+        ),
+        "Fila": (
+            f"Manter os {caixas_padrao} caixas abertos {onde} "
+            f"(abaixo do padrão em {len(reduz)} de {int(q.meias_horas)} meias-horas; "
+            f"{_plural(pc.motivos.get('Fila', 0), 'relato', 'relatos')} de fila)"
+        ),
+    }
+    return [texto[t] for t in [pc.principal_motivo, *outros]]
 
 
 def resumo(pc: PontoCritico, recomendacoes: list[str]) -> pd.DataFrame:

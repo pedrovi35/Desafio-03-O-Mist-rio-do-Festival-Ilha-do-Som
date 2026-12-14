@@ -14,11 +14,11 @@ Pipeline em Python (pandas) que trata as vendas da produtora, cruza com os relat
 | variacao_vendas | -18,5% |
 | recomendacoes | ver abaixo |
 
-**Recomendações (rascunho para o squad revisar):**
+**Recomendações** (todas no ponto crítico, uma por motivo):
 
-1) Dimensionar o estoque pela curva de vendas e repor antes do pico na Praça de Alimentação entre 20h e 22h (8 de 8 meias-horas com estoque zerado nos 2 dias).
-2) Manter todos os caixas abertos e reforçar a equipe no Bar Central entre 18h e 20h (7 de 8 meias-horas com caixas abaixo do padrão; 4 relatos de fila).
-3) Garantir maquininhas reserva, internet redundante e um responsável por contingência de pagamento na Praça de Alimentação entre 20h e 22h (58 transações recusadas nos 2 dias, perda estimada de R$ 6.747,22).
+1) Repor o estoque antes das 20h na Praça de Alimentação, reforçando os itens mais vendidos (estoque zerado em 8 de 8 meias-horas entre 20h e 22h; 4 relatos de estoque).
+2) Ter maquininhas reserva e internet redundante na Praça de Alimentação entre 20h e 22h (58 transações recusadas nos 2 dias; perda estimada de R$ 6.747,22).
+3) Manter os 6 caixas abertos na Praça de Alimentação entre 20h e 22h (abaixo do padrão em 4 de 8 meias-horas; 3 relatos de fila).
 
 Arquivos finais em `outputs/final/` (`resumo.csv`, `cruzamento.csv`, `planilha_squad_preenchida.xlsx`, mapas e bônus).
 
@@ -106,7 +106,7 @@ Estas são decisões de regra de negócio que o enunciado não fecha. Estão no 
 3. **Empate de tag no ponto crítico:** vence a tag com **pior média de estrelas** (experiência mais grave). A trilha do terminal avisa quando há empate.
 4. **Relatos fora de 16h às 00h** ficam sem faixa e não entram no cruzamento. A fórmula `SES` do tutorial jogaria, por exemplo, 00h30 em "16h - 18h".
 5. **Perda estimada nos picos de recusa** (≥ 9 transações recusadas na meia-hora) = média das meias-horas vizinhas menos o que foi vendido. Serve para dimensionar o problema, não é um número contábil.
-6. **Recomendações** saem como rascunho: uma por motivo (Fila, Estoque, Pagamento), cada uma com ação, local, horário e número. O texto final é do squad.
+6. **Recomendações:** as três atacam o ponto crítico, uma por motivo. O principal motivo vem primeiro; os outros dois seguem pela quantidade de relatos no ponto crítico e, no empate, pela pior média de estrelas. Cada uma traz ação, local, horário e o número que a justifica.
 
 ## O que a base de vendas mostra sozinha
 
